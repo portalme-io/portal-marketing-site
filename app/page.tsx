@@ -1,69 +1,123 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ClaimForm } from "./components/ClaimForm";
+import { CtaBand } from "./components/CtaBand";
+import { Faq } from "./components/Faq";
+import { FeatureTabs } from "./components/FeatureTabs";
+import { BrandsMock } from "./components/Mocks";
+import { MORE_ACTS } from "./lib/site";
+
+const STEPS = [
+  {
+    n: "1",
+    title: "Set up your workspace",
+    body: "Name your workspace and start adding events, posts and photos. Add your brand colors, fonts and logo with Portal Pro.",
+  },
+  {
+    n: "2",
+    title: "Publish your first event",
+    body: "Add the date, venue, imagery and a map. It shows on your public calendar and event page.",
+  },
+  {
+    n: "3",
+    title: "Tell your audience",
+    body: "With Portal Pro, send a newsletter, link Eventbrite tickets and schedule Instagram posts from the same workspace.",
+  },
+];
+
+const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero: centered, one sentence, the sign-up field is the CTA. */}
+      <section className="hero-wash -mt-[4.75rem] px-5 pb-16 pt-40 text-center sm:px-8 sm:pb-20 sm:pt-44">
+        <h1 className="font-display h-hero rise mx-auto max-w-4xl" style={rise(0)}>
+          Your whole event business.{" "}
+          <span className="text-accent">One workspace.</span>
+        </h1>
+        <p
+          className="rise mx-auto mt-6 max-w-xl text-lg text-muted sm:text-xl"
+          style={rise(1)}
+        >
+          PortalMe runs your website, events, newsletter, social posts and audience
+          in one place. No developer needed.
+        </p>
+        <div className="rise mt-10" style={rise(2)}>
+          <ClaimForm />
+          <p className="mt-4 text-sm text-muted">
+            Free to start. Upgrade only if you need more.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Tabbed product showcase */}
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <h2 className="font-display h-section mx-auto max-w-2xl text-center">
+          Everything you publish and send, side by side.
+        </h2>
+        <div className="mt-12">
+          <FeatureTabs />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* The one dark band */}
+      <section className="on-dark bg-ink px-5 py-20 text-white sm:px-8 sm:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div>
+            <h2 className="font-display h-section">
+              Your brand stays yours.
+            </h2>
+            <p className="mt-5 max-w-md text-lg text-white/75">
+              PortalMe stays in the background. Each workspace gets its own
+              colors, fonts and logo with Portal Pro, so your public site looks like
+              you, not like us.
+            </p>
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Also included">
+              {MORE_ACTS.map((a) => (
+                <li
+                  key={a}
+                  className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white/85"
+                >
+                  {a}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/features/site"
+              className="mt-8 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 decoration-white/40 hover:decoration-white"
+            >
+              See site and branding
+            </Link>
+          </div>
+          <BrandsMock />
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <h2 className="font-display h-section max-w-xl">
+          Live in three steps.
+        </h2>
+        <ol className="mt-12 grid gap-4 md:grid-cols-3">
+          {STEPS.map((s) => (
+            <li key={s.n} className="rounded-3xl bg-soft p-7">
+              <span className="font-display grid size-10 place-items-center rounded-full bg-ink text-lg font-bold text-white">
+                {s.n}
+              </span>
+              <h3 className="font-display h-card mt-6">{s.title}</h3>
+              <p className="mt-3 text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-[0.7fr_1.3fr]">
+        <h2 className="font-display h-section">Questions, answered.</h2>
+        <Faq />
+      </section>
+
+      <CtaBand />
+    </>
   );
 }
