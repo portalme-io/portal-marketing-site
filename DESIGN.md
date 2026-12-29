@@ -85,6 +85,7 @@ Onest 700 for display with tight tracking (-3%) and line-height about 1.04. Hank
 ## Components
 
 - **Pill button (`CtaLink`):** solid ink pill, white text, 600 weight, one style everywhere. White pill variant exists only for dark grounds.
+- **Portal logo (`PortalLogo`):** home-hero logo as an inline SVG of four separate parts (lavender disc `#CBC1F7`, indigo ring and ribbon `#4738EC`, dark door `#0B102C`) so each can animate on its own. Source asset: `public/portalme-logo.svg` (provenance metadata stripped). Header, footer and OG image keep the static PNG.
 - **Navigation:** floating white pill bar, hairline border, soft shadow, backdrop blur. Hero sections tuck under it.
 - **Claim form (`ClaimForm`):** workspace-name field plus pill inside one soft rounded bar; routes to `${NEXT_PUBLIC_APP_URL}/sign-up?workspace=...`. Frontend only.
 - **Feature tabs (`FeatureTabs`):** accessible tablist (arrow keys, Home/End) swapping copy and a labeled sample mock.
@@ -99,7 +100,7 @@ Soft, offset, blurred only: `shadow-soft` (nav, claim field) and `shadow-float` 
 
 ## Motion
 
-One authored moment: **"the portal opens."** On the home hero the logo (`PortalLogo`, inline SVG) builds in about 1s: ring settles, lavender disc widens, the ribbon sweeps in, and the dark door swings open from its left edge. Hero copy rises in with a short blur-to-sharp stagger as the door opens. It plays once per session (`sessionStorage` key `portalme-open-seen`; a head script sets `data-portal-seen` before paint on repeat visits). Tab content swaps with a brief fade-rise. All motion is disabled under `prefers-reduced-motion`, and the default styles are the finished logo, so no-JS and reduced-motion visitors see it already open. Header, footer and OG logos stay static.
+One authored moment: **"the portal opens."** On the home hero the logo (`PortalLogo`, inline SVG) builds in about 1.8s: ring settles, lavender disc widens, the ribbon sweeps in, and the dark door swings open from its left edge. Hero copy starts rising in (short blur-to-sharp stagger) at about 0.9s, as the door opens. It plays once per session (`sessionStorage` key `portalme-open-seen`; a head script sets `data-portal-seen` before paint on repeat visits). Tab content swaps with a brief fade-rise. All motion is disabled under `prefers-reduced-motion`, and the default styles are the finished logo, so no-JS and reduced-motion visitors see it already open. Header, footer and OG logos stay static.
 
 ## Do's and Don'ts
 
