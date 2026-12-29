@@ -39,7 +39,7 @@ export function ClaimForm() {
         type="submit"
         className={`${PILL_BASE} bg-ink text-white hover:bg-[#2a2a33]`}
       >
-        Create your PortalMe
+        Open your portal
       </button>
     </form>
   );

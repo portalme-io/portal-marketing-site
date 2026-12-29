@@ -20,16 +20,29 @@ const body = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "PortalMe: your whole event business in one workspace",
+    default: "PortalMe: your portal is open",
     template: "%s | PortalMe",
   },
   description:
-    "Run your website, events, newsletter and social posts from one workspace. No developer needed. Sign up free.",
+    "Your portal is open. Run your website, events, newsletter and social posts from one workspace. No developer needed. Open your portal free.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} h-full`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Repeat visits in this session skip the hero portal animation before first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(sessionStorage.getItem("portalme-open-seen"))document.documentElement.setAttribute("data-portal-seen","")}catch(e){}',
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <a
           href="#main"

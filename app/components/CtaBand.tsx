@@ -1,7 +1,7 @@
 import { CtaLink } from "./CtaLink";
 
 export function CtaBand({
-  title = "Put your event business on one workspace.",
+  title = "Your portal is open. Come on in.",
   body = "Create your free account and publish your first event today.",
 }: {
   title?: string;
@@ -13,7 +13,7 @@ export function CtaBand({
         <h2 className="font-display h-section mx-auto max-w-2xl">{title}</h2>
         <p className="mx-auto mt-4 max-w-md text-lg text-muted">{body}</p>
         <div className="mt-8">
-          <CtaLink>Sign up free</CtaLink>
+          <CtaLink>Open your portal</CtaLink>
         </div>
       </div>
     </section>

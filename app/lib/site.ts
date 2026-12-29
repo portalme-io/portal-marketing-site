@@ -27,7 +27,7 @@ export const FEATURES: Feature[] = [
   {
     slug: "events",
     name: "Events",
-    tagline: "Publish an event in one sitting.",
+    tagline: "Open the doors on your next event.",
     summary:
       "Create events with a date, venue, imagery and a Google Map, and show them on your public calendar. Link your Eventbrite listing so ticket sales sit right alongside the event.",
     setList: [
@@ -39,7 +39,7 @@ export const FEATURES: Feature[] = [
   {
     slug: "newsletter",
     name: "Newsletter",
-    tagline: "Tell your crowd what is next.",
+    tagline: "Invite your crowd back through the door.",
     summary:
       "Write, schedule and send newsletters to your subscribers from the workspace where your events live. Newsletters are part of Portal Pro.",
     setList: [
@@ -51,7 +51,7 @@ export const FEATURES: Feature[] = [
   {
     slug: "social-posts",
     name: "Social posts",
-    tagline: "Promote it where people scroll.",
+    tagline: "Open a door where people scroll.",
     summary:
       "Draft and schedule Instagram posts for your events and announcements from your workspace. You connect your own Zernio account, and one Instagram profile is included with Portal Pro.",
     setList: [
@@ -64,7 +64,7 @@ export const FEATURES: Feature[] = [
   {
     slug: "users",
     name: "Users and analytics",
-    tagline: "Know who is in your audience, and where.",
+    tagline: "See who has stepped through, and from where.",
     summary:
       "See everyone who has joined your workspace, search by email, and remove access when needed. Location analytics show where members signed up from, so you can plan events and outreach closer to them.",
     setList: [
@@ -77,7 +77,7 @@ export const FEATURES: Feature[] = [
   {
     slug: "site",
     name: "Site and branding",
-    tagline: "A website that looks like you.",
+    tagline: "A space that looks like you.",
     summary:
       "Run your public website without a developer: events, posts, gallery, menu and partners. Custom branding with your colors, fonts and logo is part of Portal Pro; Portal Free keeps the default look.",
     setList: [

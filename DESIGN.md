@@ -99,7 +99,7 @@ Soft, offset, blurred only: `shadow-soft` (nav, claim field) and `shadow-float` 
 
 ## Motion
 
-One authored moment: hero content rises in with a short blur-to-sharp stagger. Tab content swaps with a brief fade-rise. All motion is disabled under `prefers-reduced-motion`.
+One authored moment: **"the portal opens."** On the home hero the logo (`PortalLogo`, inline SVG) builds in about 1s: ring settles, lavender disc widens, the ribbon sweeps in, and the dark door swings open from its left edge. Hero copy rises in with a short blur-to-sharp stagger as the door opens. It plays once per session (`sessionStorage` key `portalme-open-seen`; a head script sets `data-portal-seen` before paint on repeat visits). Tab content swaps with a brief fade-rise. All motion is disabled under `prefers-reduced-motion`, and the default styles are the finished logo, so no-JS and reduced-motion visitors see it already open. Header, footer and OG logos stay static.
 
 ## Do's and Don'ts
 

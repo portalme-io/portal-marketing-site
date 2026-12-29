@@ -11,10 +11,14 @@ export function Header() {
       <div className="shadow-soft mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-line bg-white/90 py-2 pl-5 pr-2 backdrop-blur-md">
         <Link
           href="/"
-          className="font-display text-xl font-bold leading-none tracking-tight"
+          className="font-display flex items-center gap-2 text-xl font-bold leading-none tracking-tight"
           aria-label="PortalMe home"
         >
-          Portal<span className="text-accent">Me</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/portalme-logo.png" alt="" width={28} height={28} className="size-7" />
+          <span>
+            Portal<span className="text-accent">Me</span>
+          </span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Primary" className="flex items-center">

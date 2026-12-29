@@ -148,6 +148,76 @@ p {
   animation-delay: calc(var(--i, 0) * 80ms);
 }
 
+/*
+ * The portal opens (home hero logo). Default styles are the open, finished
+ * logo; animation only layers on top, so reduced motion / no JS / repeat
+ * visits (html[data-portal-seen]) all show the final state.
+ * Sequence ~1.8s: ring settles, disc widens, path sweeps in (it also covers the
+ * disc's lower-left tail), door swings open.
+ */
+.portal-logo {
+  overflow: visible;
+}
+.portal-logo path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes portal-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes portal-disc {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes portal-door {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes portal-path {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+html:not([data-portal-seen]) .portal-ring {
+  animation: portal-ring 1s var(--ease-out) both;
+}
+html:not([data-portal-seen]) .portal-disc {
+  animation: portal-disc 1.1s var(--ease-out) 0.2s both;
+}
+html:not([data-portal-seen]) .portal-door {
+  transform-origin: left center;
+  animation: portal-door 0.9s var(--ease-out) 0.85s both;
+}
+html:not([data-portal-seen]) .portal-path {
+  animation: portal-path 0.8s var(--ease-out) 0.45s both;
+}
+/* Hand off: hero copy rises in as the door opens */
+html:not([data-portal-seen]) .hero-portal .rise {
+  animation-delay: calc(0.9s + var(--i, 0) * 100ms);
+}
+
 @keyframes swap {
   from {
     opacity: 0;
@@ -167,8 +237,12 @@ p {
     scroll-behavior: auto;
   }
   .rise,
-  .swap {
-    animation: none;
+  .swap,
+  .portal-ring,
+  .portal-disc,
+  .portal-door,
+  .portal-path {
+    animation: none !important;
   }
   .pill,
   .row-link,

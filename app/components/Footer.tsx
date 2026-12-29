@@ -9,11 +9,13 @@ export function Footer() {
     <footer className="on-dark bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-display text-3xl font-bold leading-none tracking-tight">
+          <p className="font-display flex items-center gap-3 text-3xl font-bold leading-none tracking-tight">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/portalme-logo.png" alt="" width={36} height={36} className="size-9 rounded-full" />
             PortalMe
           </p>
           <p className="mt-4 max-w-xs text-white/70">
-            Your website, events, newsletter, social posts and audience in one workspace.
+            Your portal is open: your website, events, newsletter, social posts and audience in one workspace.
           </p>
         </div>
         <nav aria-label="Features" className="grid content-start gap-2">
