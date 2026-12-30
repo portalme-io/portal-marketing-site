@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FEATURES, SIGN_IN_URL, SIGN_UP_URL } from "../lib/site";
+import { assetPath, FEATURES, SIGN_IN_URL, SIGN_UP_URL } from "../lib/site";
 
 const linkClass = "text-white/75 underline-offset-4 hover:text-white hover:underline";
 const headClass = "mb-1 text-sm font-semibold text-white";
@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <p className="font-display flex items-center gap-3 text-3xl font-bold leading-none tracking-tight">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/portalme-logo.png" alt="" width={36} height={36} className="size-9 rounded-full" />
+            <img src={assetPath("/portalme-logo.png")} alt="" width={36} height={36} className="size-9 rounded-full" />
             PortalMe
           </p>
           <p className="mt-4 max-w-xs text-white/70">

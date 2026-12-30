@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { SITE_ORIGIN } from "./lib/site";
 
 const display = localFont({
   src: "./fonts/onest-latin.woff2",
@@ -19,6 +20,7 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "PortalMe: your portal is open",
     template: "%s | PortalMe",

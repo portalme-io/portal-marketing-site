@@ -2,6 +2,15 @@
 // Set NEXT_PUBLIC_APP_URL per environment; the default targets local dev.
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
+// Origin this site is served from; makes social share image URLs absolute.
+export const SITE_ORIGIN =
+  process.env.NEXT_PUBLIC_SITE_ORIGIN || "http://localhost:3000";
+
+/** Prefix a public/ file with the base path. next/link does this itself; <img> does not. */
+export function assetPath(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}
+
 export const SIGN_UP_URL = `${APP_URL}/sign-up`;
 export const SIGN_IN_URL = `${APP_URL}/sign-in`;
 

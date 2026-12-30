@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PortalMe marketing site
 
-## Getting Started
+A static [Next.js](https://nextjs.org) site, hosted on GitHub Pages.
 
-First, run the development server:
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`pnpm build` writes the static site to `out/`, and `pnpm start` serves that folder locally.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds the site and publishes `out/` to GitHub Pages.
 
-To learn more about Next.js, take a look at the following resources:
+### One-time setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. GitHub Pages must be available for the repo: make it public, or use a paid GitHub plan if it stays private.
+2. In **Settings > Pages**, set **Source** to **GitHub Actions**.
+3. In **Settings > Secrets and variables > Actions > Variables**, add the two required variables below.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_APP_URL` | PortalMe app origin used by the sign-up and sign-in links, no trailing slash |
+| `NEXT_PUBLIC_PRIVACY_CONTACT_EMAIL` | Contact address on the legal pages |
 
-## Deploy on Vercel
+These values are public and are baked in at build time, so re-run the workflow after changing one.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Custom domain
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set the domain in **Settings > Pages**, add the DNS records GitHub asks for, then re-run the workflow. The base path and share image URLs are read from the Pages settings, so no code change is needed.
+
+## Static hosting limits
+
+There is no server, so server actions, cookies, redirects, rewrites, and `next/image` optimization are unavailable. Use `next/link` for internal links, and wrap `public/` files used in `<img>` with `assetPath()` from `app/lib/site.ts`.

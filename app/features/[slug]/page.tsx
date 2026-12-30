@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CtaBand } from "../../components/CtaBand";
 import { CtaLink } from "../../components/CtaLink";
 import { FeatureList } from "../../components/FeatureList";
 import { FeatureMock } from "../../components/Mocks";
 import { FEATURES, getFeature } from "../../lib/site";
+
+// Static export: only the slugs below exist; anything else is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return FEATURES.map((f) => ({ slug: f.slug }));
@@ -24,19 +26,7 @@ export async function generateMetadata({
 
 type Params = Promise<{ slug: string }>;
 
-export default function FeaturePage({ params }: { params: Params }) {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-[70vh]" aria-busy="true" aria-label="Loading feature" />
-      }
-    >
-      <FeatureContent params={params} />
-    </Suspense>
-  );
-}
-
-async function FeatureContent({ params }: { params: Params }) {
+export default async function FeaturePage({ params }: { params: Params }) {
   const { slug } = await params;
   const feature = getFeature(slug);
   if (!feature) notFound();
